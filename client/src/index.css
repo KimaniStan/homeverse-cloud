@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 220 14% 8%;
+  --muted: 210 40% 98%;
+  --muted-foreground: 220 6% 42%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 14% 8%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 14% 8%;
+  --border: 220 13% 91%;
+  --input: 220 13% 91%;
+  --primary: 160 84% 39%; /* #10B981 - Green to match logo */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 14% 96%;
+  --secondary-foreground: 220 9% 46%;
+  --accent: 160 84% 39%; /* #10B981 - Green to match logo */
+  --accent-foreground: 160 84% 10%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 60 9% 98%;
+  --ring: 160 84% 39%;
+  --radius: 0.5rem;
+  
+  /* Custom real estate colors */
+  --neutral-50: 210 11% 98%; /* #F8FAFC */
+  --neutral-100: 210 11% 95%; /* #F1F5F9 */
+  --neutral-500: 220 9% 46%; /* #64748B */
+  --neutral-900: 220 39% 11%; /* #1E293B */
+}
+
+.dark {
+  --background: 220 39% 11%;
+  --foreground: 0 0% 98%;
+  --muted: 215 28% 17%;
+  --muted-foreground: 217 10% 64%;
+  --popover: 220 39% 11%;
+  --popover-foreground: 0 0% 98%;
+  --card: 220 39% 11%;
+  --card-foreground: 0 0% 98%;
+  --border: 215 28% 17%;
+  --input: 215 28% 17%;
+  --primary: 160 84% 39%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 215 28% 17%;
+  --secondary-foreground: 0 0% 98%;
+  --accent: 160 84% 39%;
+  --accent-foreground: 160 84% 10%;
+  --destructive: 0 62% 30%;
+  --destructive-foreground: 0 0% 98%;
+  --ring: 160 84% 39%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Custom animations for property cards */
+@layer components {
+  .property-card {
+    @apply transition-all duration-300 ease-in-out;
+  }
+  
+  .property-card:hover {
+    @apply transform -translate-y-1 shadow-xl;
+  }
+  
+  .hero-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(160 84% 30%) 100%);
+  }
+  
+  .stats-section {
+    background: hsl(var(--primary));
+  }
+}
+
+/* Glow animation keyframes */
+@keyframes button-glow {
+  0% {
+    box-shadow: 0 0 0 rgba(16, 185, 129, 0);
+    outline: 2px solid transparent;
+  }
+  20% {
+    box-shadow: 
+      0 0 18px 4px rgba(16, 185, 129, 0.55),
+      0 0 36px 8px rgba(16, 185, 129, 0.3);
+    outline: 2px solid rgba(16, 185, 129, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 rgba(16, 185, 129, 0);
+    outline: 2px solid transparent;
+  }
+}
+
+/* Smooth transition for all clickable elements */
+button,
+a,
+[role="button"],
+[role="link"],
+[role="tab"],
+[role="menuitem"],
+input[type="submit"],
+.cursor-pointer {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Scale effect on press */
+button:active,
+a:active,
+[role="button"]:active,
+[role="tab"]:active,
+input[type="submit"]:active {
+  transform: scale(0.97);
+  transition: transform 0.1s ease;
+}
+
+.glow-click {
+  animation: button-glow 0.8s ease-out forwards !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Bouncy animation for service icons */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.service-icon {
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.service-icon:hover {
+  animation-play-state: paused;
+  transform: scale(1.1);
+  transition: transform 0.3s ease;
+}
